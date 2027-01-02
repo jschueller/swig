@@ -2,19 +2,19 @@ open Swig
 open Primitive_ref
 
 let _ =
-  assert (_ref_int '(3) as int = 3);
-  assert (_ref_short '(3) as int = 3);
-  assert (_ref_ushort '(3) as int = 3);
-  assert (_ref_long '(3) as int = 3);
-  assert (_ref_ulong '(3) as int = 3);
-  assert (_ref_schar '(3) as int = 3);
-  assert (_ref_uchar '(3) as int = 3);
-  assert (_ref_float '(3.5) as float = 3.5);
-  assert (_ref_double '(3.5) as float = 3.5);
-  assert (_ref_bool '(true) as bool = true);
+  assert (get_int (_ref_int (Obj.magic ( C_int 3)) ) = 3);
+  assert (get_int (_ref_short (Obj.magic ( C_int 3)) ) = 3);
+  assert (get_int (_ref_ushort (Obj.magic ( C_int 3)) ) = 3);
+  assert (get_int (_ref_long (Obj.magic ( C_int 3)) ) = 3);
+  assert (get_int (_ref_ulong (Obj.magic ( C_int 3)) ) = 3);
+  assert (get_int (_ref_schar (Obj.magic ( C_int 3)) ) = 3);
+  assert (get_int (_ref_uchar (Obj.magic ( C_int 3)) ) = 3);
+  assert (get_float (_ref_float (Obj.magic ( C_double 3.5)) ) = 3.5);
+  assert (get_float (_ref_double (Obj.magic ( C_double 3.5)) ) = 3.5);
+  assert (get_bool (_ref_bool (Obj.magic ( C_bool true)) ) = true);
   let arg = C_char 'x' in
-  assert (_ref_char '(arg) as char = 'x');
-  assert (_ref_over '(0) as int = 0);
-  let a = new_A '(12) in
-  assert (_ref_over '(a) as int = 12);
+  assert (get_char (_ref_char (Obj.magic ( arg)) ) = 'x');
+  assert (get_int (_ref_over (Obj.magic ( C_int 0)) ) = 0);
+  let a = new_A (Obj.magic ( C_int 12)) in
+  assert (get_int (_ref_over (Obj.magic ( a)) ) = 12);
 ;;

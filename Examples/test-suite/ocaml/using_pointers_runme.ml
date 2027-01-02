@@ -1,10 +1,10 @@
 open Swig
 open Using_pointers
 
-let f = new_FooBar '()
-try
-  ignore (f -> exception_spec (1)); assert false
+let f = new_FooBar (Obj.magic C_void)
+let _ = try
+  ignore (( invoke ( f ) ) "exception_spec" (Obj.magic ( C_int 1))); assert false
 with Failure _ -> ()
-try
-  ignore (f -> exception_spec (2)); assert false
+let _ = try
+  ignore (( invoke ( f ) ) "exception_spec" (Obj.magic ( C_int 2))); assert false
 with Failure _ -> ()

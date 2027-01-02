@@ -1,15 +1,15 @@
 open Swig
 open Global_vars
 
-_init '()
+let _ = _init (Obj.magic C_void)
 
 let _ =
-  assert (_b '() as string = "string b");
-  assert (_b '("a string value") as string = "a string value");
-  assert (_b '() as string = "a string value");
-  assert (_x '() as int = 1234);
-  assert (_x '(9876) as int = 9876);
-  assert (_x '() as int = 9876);
-  assert (_Hi '() as int = 0);
-  assert (_Hola '() as int = 1);
+  assert (get_string (_b (Obj.magic C_void) ) = "string b");
+  assert (get_string (_b (Obj.magic ( C_string "a string value")) ) = "a string value");
+  assert (get_string (_b (Obj.magic C_void) ) = "a string value");
+  assert (get_int (_x (Obj.magic C_void) ) = 1234);
+  assert (get_int (_x (Obj.magic ( C_int 9876)) ) = 9876);
+  assert (get_int (_x (Obj.magic C_void) ) = 9876);
+  assert (get_int (_Hi (Obj.magic C_void) ) = 0);
+  assert (get_int (_Hola (Obj.magic C_void) ) = 1);
 ;;

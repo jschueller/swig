@@ -2,28 +2,28 @@ open Swig
 open Varargs_overload
 
 let _ =
-  assert (_vararg_over1 '("Hello") as string = "Hello");
-  assert (_vararg_over1 '(2) as string = "2");
-  assert (_vararg_over2 '("Hello") as string = "Hello");
-  assert (_vararg_over2 '(2, 2.2) as string = "2 2.2");
+  assert (get_string (_vararg_over1 (Obj.magic ( C_string "Hello")) ) = "Hello");
+  assert (get_string (_vararg_over1 (Obj.magic ( C_int 2)) ) = "2");
+  assert (get_string (_vararg_over2 (Obj.magic ( C_string "Hello")) ) = "Hello");
+  assert (get_string (_vararg_over2 (Obj.magic ( C_list [ C_int 2 ; C_double 2.2 ])) ) = "2 2.2");
 
-  assert (_vararg_over3 '("Hello") as string = "Hello");
-  assert (_vararg_over3 '(2, 2.2, "hey") as string = "2 2.2 hey");
-  assert (_vararg_over4 '("Hello") as string = "Hello");
-  assert (_vararg_over4 '(123) as string = "123");
-  assert (_vararg_over4 '("Hello", 123) as string = "Hello");
+  assert (get_string (_vararg_over3 (Obj.magic ( C_string "Hello")) ) = "Hello");
+  assert (get_string (_vararg_over3 (Obj.magic ( C_list [ C_int 2 ; C_double 2.2 ; C_string "hey" ])) ) = "2 2.2 hey");
+  assert (get_string (_vararg_over4 (Obj.magic ( C_string "Hello")) ) = "Hello");
+  assert (get_string (_vararg_over4 (Obj.magic ( C_int 123)) ) = "123");
+  assert (get_string (_vararg_over4 (Obj.magic ( C_list [ C_string "Hello" ; C_int 123 ])) ) = "Hello");
 
 
   (* Same as above but non-vararg function declared first *)
 
-  assert (_vararg_over6 '("Hello") as string = "Hello");
-  assert (_vararg_over6 '(2) as string = "2");
-  assert (_vararg_over7 '("Hello") as string = "Hello");
-  assert (_vararg_over7 '(2, 2.2) as string = "2 2.2");
+  assert (get_string (_vararg_over6 (Obj.magic ( C_string "Hello")) ) = "Hello");
+  assert (get_string (_vararg_over6 (Obj.magic ( C_int 2)) ) = "2");
+  assert (get_string (_vararg_over7 (Obj.magic ( C_string "Hello")) ) = "Hello");
+  assert (get_string (_vararg_over7 (Obj.magic ( C_list [ C_int 2 ; C_double 2.2 ])) ) = "2 2.2");
 
-  assert (_vararg_over8 '("Hello") as string = "Hello");
-  assert (_vararg_over8 '(2, 2.2, "hey") as string = "2 2.2 hey");
-  assert (_vararg_over9 '("Hello") as string = "Hello");
-  assert (_vararg_over9 '(123) as string = "123");
-  assert (_vararg_over9 '("Hello", 123) as string = "Hello");
+  assert (get_string (_vararg_over8 (Obj.magic ( C_string "Hello")) ) = "Hello");
+  assert (get_string (_vararg_over8 (Obj.magic ( C_list [ C_int 2 ; C_double 2.2 ; C_string "hey" ])) ) = "2 2.2 hey");
+  assert (get_string (_vararg_over9 (Obj.magic ( C_string "Hello")) ) = "Hello");
+  assert (get_string (_vararg_over9 (Obj.magic ( C_int 123)) ) = "123");
+  assert (get_string (_vararg_over9 (Obj.magic ( C_list [ C_string "Hello" ; C_int 123 ])) ) = "Hello");
 ;;

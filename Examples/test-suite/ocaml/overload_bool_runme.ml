@@ -2,25 +2,25 @@ open Swig
 open Overload_bool
 
 let _ =
-  assert (_overloaded '(true) as string = "bool");
-  assert (_overloaded '(false) as string = "bool");
-  assert (_overloaded '(0) as string = "int");
-  assert (_overloaded '(1) as string = "int");
-  assert (_overloaded '(2) as string = "int");
-  assert (_overloaded '("1234") as string = "string");
-  assert (_boolfunction '(true) as string = "true");
-  assert (_boolfunction '(false) as string = "false");
-  assert (_intfunction '(true) as string = "int");
-  assert (_intfunction '(false) as string = "int");
+  assert (get_string (_overloaded (Obj.magic ( C_bool true)) ) = "bool");
+  assert (get_string (_overloaded (Obj.magic ( C_bool false)) ) = "bool");
+  assert (get_string (_overloaded (Obj.magic ( C_int 0)) ) = "int");
+  assert (get_string (_overloaded (Obj.magic ( C_int 1)) ) = "int");
+  assert (get_string (_overloaded (Obj.magic ( C_int 2)) ) = "int");
+  assert (get_string (_overloaded (Obj.magic ( C_string "1234")) ) = "string");
+  assert (get_string (_boolfunction (Obj.magic ( C_bool true)) ) = "true");
+  assert (get_string (_boolfunction (Obj.magic ( C_bool false)) ) = "false");
+  assert (get_string (_intfunction (Obj.magic ( C_bool true)) ) = "int");
+  assert (get_string (_intfunction (Obj.magic ( C_bool false)) ) = "int");
 
-  assert (_overloaded_ref '(true) as string = "bool");
-  assert (_overloaded_ref '(false) as string = "bool");
-  assert (_overloaded_ref '(0) as string = "int");
-  assert (_overloaded_ref '(1) as string = "int");
-  assert (_overloaded_ref '(2) as string = "int");
-  assert (_overloaded_ref '("1234") as string = "string");
-  assert (_boolfunction_ref '(true) as string = "true");
-  assert (_boolfunction_ref '(false) as string = "false");
-  assert (_intfunction_ref '(true) as string = "int");
-  assert (_intfunction_ref '(false) as string = "int");
+  assert (get_string (_overloaded_ref (Obj.magic ( C_bool true)) ) = "bool");
+  assert (get_string (_overloaded_ref (Obj.magic ( C_bool false)) ) = "bool");
+  assert (get_string (_overloaded_ref (Obj.magic ( C_int 0)) ) = "int");
+  assert (get_string (_overloaded_ref (Obj.magic ( C_int 1)) ) = "int");
+  assert (get_string (_overloaded_ref (Obj.magic ( C_int 2)) ) = "int");
+  assert (get_string (_overloaded_ref (Obj.magic ( C_string "1234")) ) = "string");
+  assert (get_string (_boolfunction_ref (Obj.magic ( C_bool true)) ) = "true");
+  assert (get_string (_boolfunction_ref (Obj.magic ( C_bool false)) ) = "false");
+  assert (get_string (_intfunction_ref (Obj.magic ( C_bool true)) ) = "int");
+  assert (get_string (_intfunction_ref (Obj.magic ( C_bool false)) ) = "int");
 ;;

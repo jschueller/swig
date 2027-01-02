@@ -3,11 +3,11 @@
 open Swig
 open Example
 
-let v = new_StringVector '() 
+let v = new_StringVector (Obj.magic C_void)
 
-let _ = 
+let _ =
   for i = 0 to (Array.length Sys.argv) - 1 do
-    let str = (Sys.argv.(i)) to string in ignore(v -> push_back (str))
+    let str = C_string ((Sys.argv.(i)) ) in ignore(( invoke ( v ) ) "push_back" (Obj.magic ( str)))
   done
 
-let _ = _vec_write '(v)
+let _ = _vec_write (Obj.magic ( v))

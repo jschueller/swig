@@ -2,15 +2,15 @@ open Swig
 open Char_constant
 
 let _ =
-  assert (_CHAR_CONSTANT '() as char = 'x');
-  assert (_STRING_CONSTANT '() as string = "xyzzy");
-  assert (_ESC_CONST '() as char = '\x01');
-  assert (_NULL_CONST '() as char = '\x00');
-  assert (_SPECIALCHARA '() as char = 'A');
-  assert (_SPECIALCHARB '() as char = 'B');
-  assert (_SPECIALCHARC '() as char = 'C');
-  assert (_SPECIALCHARD '() as char = 'D');
-  assert (_SPECIALCHARE '() as char = 'E');
-  assert (_ia '() as char = 'a');
-  assert (_ib '() as char = 'b');
+  assert (get_char (_CHAR_CONSTANT (Obj.magic C_void) ) = 'x');
+  assert (get_string (_STRING_CONSTANT (Obj.magic C_void) ) = "xyzzy");
+  assert (get_char (_ESC_CONST (Obj.magic C_void) ) = '\x01');
+  assert (get_char (_NULL_CONST (Obj.magic C_void) ) = '\x00');
+  assert (get_char (_SPECIALCHARA (Obj.magic C_void) ) = 'A');
+  assert (get_char (_SPECIALCHARB (Obj.magic C_void) ) = 'B');
+  assert (get_char (_SPECIALCHARC (Obj.magic C_void) ) = 'C');
+  assert (get_char (_SPECIALCHARD (Obj.magic C_void) ) = 'D');
+  assert (get_char (_SPECIALCHARE (Obj.magic C_void) ) = 'E');
+  assert (get_char (_ia (Obj.magic C_void) ) = 'a');
+  assert (get_char (_ib (Obj.magic C_void) ) = 'b');
 ;;

@@ -1,16 +1,16 @@
 open Swig
 open Constover
 
-let test_str = "test" to string
+let test_str = C_string ("test" )
 let _ =
-  assert ((_test (test_str) as string) = "test");
-  assert ((_test_pconst (test_str) as string) = "test_pconst");
+  assert ((get_string (_test (test_str) )) = "test");
+  assert ((get_string (_test_pconst (test_str) )) = "test_pconst");
 ;;
 
-let f = new_Foo '()
+let f = new_Foo (Obj.magic C_void)
 let _ =
-  assert ((f -> "test" (test_str) as string) = "test");
-  assert ((f -> "test_pconst" (test_str) as string) = "test_pconst");
-  assert ((f -> "test_constm" (test_str) as string) = "test_constmethod");
-  assert ((f -> "test_pconstm" (test_str) as string) = "test_pconstmethod");
+  assert ((get_string (( invoke ( f ) ) "test" (Obj.magic ( test_str)) )) = "test");
+  assert ((get_string (( invoke ( f ) ) "test_pconst" (Obj.magic ( test_str)) )) = "test_pconst");
+  assert ((get_string (( invoke ( f ) ) "test_constm" (Obj.magic ( test_str)) )) = "test_constmethod");
+  assert ((get_string (( invoke ( f ) ) "test_pconstm" (Obj.magic ( test_str)) )) = "test_pconstmethod");
 ;;

@@ -129,7 +129,7 @@ case "$SWIGLANG" in
 		fi
 		;;
 	"ocaml")
-		$RETRY sudo apt-get -qq install ocaml camlp4
+		$RETRY sudo apt-get -qq install ocaml
 		;;
 	"octave")
 		if [[ "$VER" ]]; then

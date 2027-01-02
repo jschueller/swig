@@ -2648,7 +2648,7 @@ AC_SUBST(SKIP_LUA)
 
 
 SKIP_OCAML=
-if test -z "$OCAMLC" || test -z "$CAMLP4" ; then
+if test -z "$OCAMLC" ; then
     SKIP_OCAML="1"
 fi
 AC_SUBST(SKIP_OCAML)

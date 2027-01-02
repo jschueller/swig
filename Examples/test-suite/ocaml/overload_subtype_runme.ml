@@ -2,7 +2,7 @@ open Swig
 open Overload_subtype
 
 let _ =
-  let f = new_Foo '() and b = new_Bar '() in
-  assert (_spam (f) as int = 1);
-  assert (_spam (b) as int = 2)
+  let f = new_Foo (Obj.magic C_void) and b = new_Bar (Obj.magic C_void) in
+  assert (get_int (_spam (f) ) = 1);
+  assert (get_int (_spam (b) ) = 2)
 ;;

@@ -2,7 +2,7 @@ open Swig
 open Inout_typemaps
 
 let _ =
-  assert (_AddOne1 '(1.) as float = 2.);
-  assert (_AddOne3 '(10, 20, 30) = C_list ['11.;'21.;'31.]);
-  assert (_AddOne1r '(20.) as float = 21.);
+  assert (get_float (_AddOne1 (Obj.magic ( C_double 1.)) ) = 2.);
+  assert (_AddOne3 (Obj.magic ( C_list [ C_int 10 ; C_int 20 ; C_int 30 ])) = C_list [C_double 11.;C_double 21.;C_double 31.]);
+  assert (get_float (_AddOne1r (Obj.magic ( C_double 20.)) ) = 21.);
 ;;

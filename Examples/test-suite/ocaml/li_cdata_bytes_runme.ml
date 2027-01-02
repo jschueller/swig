@@ -1,8 +1,8 @@
 open Swig
 open Li_cdata_bytes
 
-let m = _predefStr '();;
-let s = _cdata '(m, 512) as string;;
+let m = _predefStr (Obj.magic C_void);;
+let s = get_string (_cdata (Obj.magic ( C_list [ m ; C_int 512 ])) );;
 
 for i = 0 to 255 do
   let c = (String.get s i) in
@@ -25,9 +25,9 @@ done;;
 
 let _ =
   let s3 = (String.cat !s2 !s2) in
-  let m2 = _malloc '(512) in
-  let _ = _memmove '(m2, (C_string s3)) in
-  let r = _verifyBytes '(m2) as int in
-  let _ = _free '(m2) in
+  let m2 = _malloc (Obj.magic ( C_int 512)) in
+  let _ = _memmove (Obj.magic ( C_list [ m2 ; (C_string s3) ])) in
+  let r = get_int (_verifyBytes (Obj.magic ( m2)) ) in
+  let _ = _free (Obj.magic ( m2)) in
   assert (r = 0);
 ;;

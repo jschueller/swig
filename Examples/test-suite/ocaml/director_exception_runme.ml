@@ -21,26 +21,26 @@ let director_exception_MyFoo3 ob meth args =
 (* Check that Failure is raised by MyFoo.ping() (via MyFoo.pong()). *)
 let a =
   new_derived_object
-    new_Foo (director_exception_MyFoo) '()
+    new_Foo (director_exception_MyFoo) (Obj.magic C_void)
 let a = _launder(a)
-try
-  let _ = a -> pong () in assert false
+let _ = try
+  let _ = ( invoke ( a ) ) "pong" (Obj.magic C_void) in assert false
 with Failure s -> assert(s = "MyFoo::ping() EXCEPTION")
 
 let a =
   new_derived_object
-    new_Foo (director_exception_MyFoo2) '()
+    new_Foo (director_exception_MyFoo2) (Obj.magic C_void)
 let a = _launder(a)
-try
-  let _ = a -> pong () in assert false
+let _ = try
+  let _ = ( invoke ( a ) ) "pong" (Obj.magic C_void) in assert false
 with Failure s -> assert(s = "No appropriate conversion found.")
 
 let a =
   new_derived_object
-    new_Foo (director_exception_MyFoo3) '()
+    new_Foo (director_exception_MyFoo3) (Obj.magic C_void)
 let a = _launder(a)
-try
-  let _ = a -> pong () in assert false
+let _ = try
+  let _ = ( invoke ( a ) ) "pong" (Obj.magic C_void) in assert false
 with MyException (s1, s2) ->
   assert (s1 = "foo");
-  assert (s2 = "bar");
+  assert (s2 = "bar")

@@ -8,8 +8,8 @@ let new_MyClass ob meth args =
     | "description" -> raise (CustomException "CustomException thrown in description().")
     | _ -> (invoke ob) meth args
 
-let b = new_derived_object new_BaseClass (new_MyClass) '()
-try
+let b = new_derived_object new_BaseClass (new_MyClass) (Obj.magic C_void)
+let _ = try
   ignore (_BaseClass_call_description (b)); assert false
 with CustomException s ->
   assert (s = "CustomException thrown in description().")

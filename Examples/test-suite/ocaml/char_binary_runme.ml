@@ -2,23 +2,23 @@ open Swig
 open Char_binary
 
 let _ =
-  let t = new_Test '() in
-  assert (t -> strlen ("hile") as int = 4);
-  assert (t -> ustrlen ("hile") as int = 4);
-  assert (t -> strlen ("hil\x00") as int = 4);
-  assert (t -> ustrlen ("hil\x00") as int = 4);
+  let t = new_Test (Obj.magic C_void) in
+  assert (get_int (( invoke ( t ) ) "strlen" (Obj.magic ( C_string "hile")) ) = 4);
+  assert (get_int (( invoke ( t ) ) "ustrlen" (Obj.magic ( C_string "hile")) ) = 4);
+  assert (get_int (( invoke ( t ) ) "strlen" (Obj.magic ( C_string "hil\x00")) ) = 4);
+  assert (get_int (( invoke ( t ) ) "ustrlen" (Obj.magic ( C_string "hil\x00")) ) = 4);
 
-  let pc = _new_pchar '(5) in
-  assert (_pchar_setitem '(pc, 0, 'h') = C_void);
-  assert (_pchar_setitem '(pc, 1, 'o') = C_void);
-  assert (_pchar_setitem '(pc, 2, 'l') = C_void);
-  assert (_pchar_setitem '(pc, 3, 'a') = C_void);
-  assert (_pchar_setitem '(pc, 4, 0) = C_void);
-  assert (t -> strlen (pc) as int = 4);
-  assert (t -> ustrlen (pc) as int = 4);
-  ignore (_var_pchar '(pc));
-  assert (_var_pchar '() as string = "hola");
-  ignore (_var_namet '(pc));
-  assert (_var_namet '() as string = "hola");
+  let pc = _new_pchar (Obj.magic ( C_int 5)) in
+  assert (_pchar_setitem (Obj.magic ( C_list [ pc ; C_int 0 ; C_char 'h' ])) = C_void);
+  assert (_pchar_setitem (Obj.magic ( C_list [ pc ; C_int 1 ; C_char 'o' ])) = C_void);
+  assert (_pchar_setitem (Obj.magic ( C_list [ pc ; C_int 2 ; C_char 'l' ])) = C_void);
+  assert (_pchar_setitem (Obj.magic ( C_list [ pc ; C_int 3 ; C_char 'a' ])) = C_void);
+  assert (_pchar_setitem (Obj.magic ( C_list [ pc ; C_int 4 ; C_int 0 ])) = C_void);
+  assert (get_int (( invoke ( t ) ) "strlen" (Obj.magic ( pc)) ) = 4);
+  assert (get_int (( invoke ( t ) ) "ustrlen" (Obj.magic ( pc)) ) = 4);
+  ignore (_var_pchar (Obj.magic ( pc)));
+  assert (get_string (_var_pchar (Obj.magic C_void) ) = "hola");
+  ignore (_var_namet (Obj.magic ( pc)));
+  assert (get_string (_var_namet (Obj.magic C_void) ) = "hola");
   _delete_pchar(pc)
 ;;

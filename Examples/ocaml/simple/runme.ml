@@ -7,21 +7,21 @@ open Example
 
 exception NoReturn
 
-let x = 42 to int
-let y = 105 to int
-let g = _gcd '(x,y) as int
-let _ = Printf.printf "The gcd of %d and %d is %d\n" (x as int) (y as int) g
+let x = C_int (42 )
+let y = C_int (105 )
+let g = get_int (_gcd (Obj.magic ( C_list [ x ; y ])) )
+let _ = Printf.printf "The gcd of %d and %d is %d\n" (get_int (x )) (get_int (y )) g
 
 (* Manipulate the Foo global variable *)
 
 (* Output its current value *)
-let _ = Printf.printf "Foo = %f\n" (_Foo '() as float)
+let _ = Printf.printf "Foo = %f\n" (get_float (_Foo (Obj.magic C_void) ))
 
 (* Change its value *)
-let _ = _Foo '(3.1415926)
+let _ = _Foo (Obj.magic ( C_double 3.1415926))
 
 (* See if the change took effect *)
-let _ = Printf.printf "Foo = %f\n" (_Foo '() as float)
+let _ = Printf.printf "Foo = %f\n" (get_float (_Foo (Obj.magic C_void) ))
 
 
 

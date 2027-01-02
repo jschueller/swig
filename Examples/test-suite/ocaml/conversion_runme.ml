@@ -2,8 +2,8 @@ open Swig
 open Conversion
 
 let _ =
-  let bar = new_Bar '() in
-  assert (bar -> ":classof" () as string = "Bar");
-  let foo = bar -> toFoo () in
-  assert (foo -> ":classof" () as string = "Foo");
+  let bar = new_Bar (Obj.magic C_void) in
+  assert (get_string (( invoke ( bar ) ) ":classof" (Obj.magic C_void) ) = "Bar");
+  let foo = ( invoke ( bar ) ) "toFoo" (Obj.magic C_void) in
+  assert (get_string (( invoke ( foo ) ) ":classof" (Obj.magic C_void) ) = "Foo");
 ;;

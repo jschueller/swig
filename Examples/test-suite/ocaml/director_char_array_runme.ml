@@ -5,7 +5,7 @@ let director_unroll ob meth args =
   match meth with
     | "take_array" | "take_const_array" | "take_array_ref" | "take_const_array_ref" ->
       (match args with
-         | C_list [ s ] -> C_int (String.length (s as string))
+         | C_list [ s ] -> C_int (String.length (get_string (s )))
          | _ -> raise (Failure meth))
     | "is_null_array" ->
       (match args with
@@ -14,12 +14,12 @@ let director_unroll ob meth args =
          | _ -> raise (Failure meth))
     | _ -> (invoke ob) meth args
 
-let d = new_derived_object new_CharArrayDirector (director_unroll) '()
+let d = new_derived_object new_CharArrayDirector (director_unroll) (Obj.magic C_void)
 let _ =
-  assert (d -> call_take_array () as int = 4);
-  assert (d -> call_take_const_array () as int = 4);
-  assert (d -> call_take_array_ref () as int = 4);
-  assert (d -> call_take_const_array_ref () as int = 4);
-  assert (d -> call_take_array_short () as int = 2);
-  assert (d -> call_take_array_ref_short () as int = 2);
-  assert (d -> call_is_null_array () as int = 1)
+  assert (get_int (( invoke ( d ) ) "call_take_array" (Obj.magic C_void) ) = 4);
+  assert (get_int (( invoke ( d ) ) "call_take_const_array" (Obj.magic C_void) ) = 4);
+  assert (get_int (( invoke ( d ) ) "call_take_array_ref" (Obj.magic C_void) ) = 4);
+  assert (get_int (( invoke ( d ) ) "call_take_const_array_ref" (Obj.magic C_void) ) = 4);
+  assert (get_int (( invoke ( d ) ) "call_take_array_short" (Obj.magic C_void) ) = 2);
+  assert (get_int (( invoke ( d ) ) "call_take_array_ref_short" (Obj.magic C_void) ) = 2);
+  assert (get_int (( invoke ( d ) ) "call_is_null_array" (Obj.magic C_void) ) = 1)

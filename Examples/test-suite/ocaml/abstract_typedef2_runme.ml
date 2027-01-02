@@ -1,4 +1,4 @@
 open Swig
 open Abstract_typedef2
 
-let a = new_A_UF '()
+let a = new_A_UF (Obj.magic C_void)

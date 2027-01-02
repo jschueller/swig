@@ -2,10 +2,10 @@ open Swig
 open Overload_method
 
 let _ =
-  let b = new_Base '() in
-  assert (b -> "method" () as int = 42);
-  assert (b -> "overloaded_method" () as int = 42);
-  assert (b -> "overloaded_method" (5) = C_void);
-  assert (b -> "overloaded_method" () as int = 5);
-  assert (b -> "method" () as int = 5);
+  let b = new_Base (Obj.magic C_void) in
+  assert (get_int (( invoke ( b ) ) "method" (Obj.magic C_void) ) = 42);
+  assert (get_int (( invoke ( b ) ) "overloaded_method" (Obj.magic C_void) ) = 42);
+  assert (( invoke ( b ) ) "overloaded_method" (Obj.magic ( C_int 5)) = C_void);
+  assert (get_int (( invoke ( b ) ) "overloaded_method" (Obj.magic C_void) ) = 5);
+  assert (get_int (( invoke ( b ) ) "method" (Obj.magic C_void) ) = 5);
 ;;

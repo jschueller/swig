@@ -11,17 +11,16 @@ let director_pass_by_value_Derived ob meth args =
 let d =
   new_derived_object
     new_DirectorPassByValueAbstractBase
-    (director_pass_by_value_Derived)
-    '()
+    (director_pass_by_value_Derived) (Obj.magic C_void)
 
-let cpp11 = _has_cplusplus11 '() as bool
+let cpp11 = get_bool (_has_cplusplus11 (Obj.magic C_void) )
 
 let _ =
-  let caller = new_Caller '() in
-  assert (caller -> call_virtualMethod (d) = C_void);
+  let caller = new_Caller (Obj.magic C_void) in
+  assert (( invoke ( caller ) ) "call_virtualMethod" (Obj.magic ( d)) = C_void);
   assert (Array.length !passByVal = 1);
 (* TODO: only run if cpp11... let _ = _Counter_check_counts (C_list [C_int 0; C_int 0; C_int 0; C_int 1; C_int 0; C_int 1]) in*) (* check move constructor called and just one destructor *)
   let a = List.hd (fnhelper (!passByVal.(0))) in
-  assert (a -> getVal () as int = 0x12345678);
-  assert (a -> "~" () = C_void);
+  assert (get_int (( invoke ( a ) ) "getVal" (Obj.magic C_void) ) = 0x12345678);
+  assert (( invoke ( a ) ) "~" (Obj.magic C_void) = C_void);
 ;;

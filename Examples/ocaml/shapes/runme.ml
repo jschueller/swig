@@ -7,7 +7,7 @@ let side_length (ax,ay) (bx,by) =
   sqrt (((bx -. ax) ** 2.0) +. ((by -. ay) ** 2.0)) ;;
 
 let triangle_area a_pt b_pt c_pt =
-  let a = (side_length a_pt b_pt) 
+  let a = (side_length a_pt b_pt)
   and b = (side_length b_pt c_pt)
   and c = (side_length c_pt a_pt) in
   let s = (a +. b +. c) /. 2.0 in
@@ -31,20 +31,20 @@ let triangle_class pts ob meth args =
       "cover" ->
 	(match args with
 	     C_list [ x_arg ; y_arg ] ->
-	       let xa = x_arg as float 
-	       and ya = y_arg as float in
-		 (point_in_triangle pts xa ya) to bool
+	       let xa = get_float (x_arg )
+	       and ya = get_float (y_arg ) in
+		 C_bool ((point_in_triangle pts xa ya) )
 	   | _ -> raise (Failure "cover needs two double arguments."))
     | _ -> (invoke ob) meth args ;;
 
-let dist (ax,ay) (bx,by) = 
+let dist (ax,ay) (bx,by) =
   let dx = ax -. bx and dy = ay -. by in
     sqrt ((dx *. dx) +. (dy *. dy))
 
 let waveplot_depth events distance pt =
-  (List.fold_left (+.) 0.0 
-     (List.map 
-	(fun (x,y,d) -> 
+  (List.fold_left (+.) 0.0
+     (List.map
+	(fun (x,y,d) ->
 	   let t = dist pt (x,y) in
 	     ((sin t) /. t) *. d)
 	events)) +. distance
@@ -54,23 +54,21 @@ let waveplot_class events distance ob meth args =
       "depth" ->
 	(match args with
 	     C_list [ x_arg ; y_arg ] ->
-	       let xa = x_arg as float 
-	       and ya = y_arg as float in
-		 (waveplot_depth events distance (xa,ya)) to float
+	       let xa = get_float (x_arg )
+	       and ya = get_float (y_arg ) in
+		 C_float ((waveplot_depth events distance (xa,ya)) )
 	   | _ -> raise (Failure "cover needs two double arguments."))
     | _ -> (invoke ob) meth args ;;
 
 let triangle =
-  new_derived_object 
+  new_derived_object
     new_shape
-    (triangle_class ((0.0,0.0),(0.5,1.0),(1.0,0.6)))
-    '() ;;
+    (triangle_class ((0.0,0.0),(0.5,1.0),(1.0,0.6))) (Obj.magic C_void) ;;
 
-let waveplot = 
+let waveplot =
   new_derived_object
     new_volume
-    (waveplot_class [ 0.01,0.01,3.0 ; 1.01,-2.01,1.5 ] 5.0)
-    '() ;;
+    (waveplot_class [ 0.01,0.01,3.0 ; 1.01,-2.01,1.5 ] 5.0) (Obj.magic C_void) ;;
 
-let _ = _draw_shape_coverage '(triangle, 60, 20) ;;
-let _ = _draw_depth_map '(waveplot, 60, 20) ;;
+let _ = _draw_shape_coverage (Obj.magic ( C_list [ triangle ; C_int 60 ; C_int 20 ])) ;;
+let _ = _draw_depth_map (Obj.magic ( C_list [ waveplot ; C_int 60 ; C_int 20 ])) ;;

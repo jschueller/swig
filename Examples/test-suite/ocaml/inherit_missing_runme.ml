@@ -2,9 +2,9 @@ open Swig
 open Inherit_missing
 
 let _ =
-  let a = _new_Foo '() and b = new_Bar '() and c = new_Spam '() in
-  assert (_do_blah '(a) as string =  "Foo::blah");
-  assert (_do_blah '(b) as string =  "Bar::blah");
-  assert (_do_blah '(c) as string =  "Spam::blah");
-  assert (_delete_Foo '(a) =  C_void)
+  let a = _new_Foo (Obj.magic C_void) and b = new_Bar (Obj.magic C_void) and c = new_Spam (Obj.magic C_void) in
+  assert (get_string (_do_blah (Obj.magic ( a)) ) =  "Foo::blah");
+  assert (get_string (_do_blah (Obj.magic ( b)) ) =  "Bar::blah");
+  assert (get_string (_do_blah (Obj.magic ( c)) ) =  "Spam::blah");
+  assert (_delete_Foo (Obj.magic ( a)) =  C_void)
 ;;

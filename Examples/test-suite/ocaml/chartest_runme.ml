@@ -2,24 +2,24 @@ open Swig
 open Chartest
 
 let _ =
-  assert (_GetPrintableChar '() as char = 'a');
-  assert (_GetUnprintableChar '() as char = '\127');
-  assert (_printable_global_char '() as char = 'a');
-  assert (_unprintable_global_char '() as char = '\127');
-  assert (_globchar0 '() as char = '\x00');
-  assert (_globchar1 '() as char = '\x01');
-  assert (_globchar2 '() as char = '\n');
-  assert (_globcharA '() as char = 'A');
-  assert (_globcharB '() as char = 'B');
-  assert (_globcharC '() as char = 'C');
-  assert (_globcharD '() as char = 'D');
-  assert (_globcharE '() as char = 'E');
-  assert (_CharTestClass_memberchar0 '() as char = '\x00');
-  assert (_CharTestClass_memberchar1 '() as char = '\x01');
-  assert (_CharTestClass_memberchar2 '() as char = '\n');
-  assert (_CharTestClass_membercharA '() as char = 'A');
-  assert (_CharTestClass_membercharB '() as char = 'B');
-  assert (_CharTestClass_membercharC '() as char = 'C');
-  assert (_CharTestClass_membercharD '() as char = 'D');
-  assert (_CharTestClass_membercharE '() as char = 'E');
+  assert (get_char (_GetPrintableChar (Obj.magic C_void) ) = 'a');
+  assert (get_char (_GetUnprintableChar (Obj.magic C_void) ) = '\127');
+  assert (get_char (_printable_global_char (Obj.magic C_void) ) = 'a');
+  assert (get_char (_unprintable_global_char (Obj.magic C_void) ) = '\127');
+  assert (get_char (_globchar0 (Obj.magic C_void) ) = '\x00');
+  assert (get_char (_globchar1 (Obj.magic C_void) ) = '\x01');
+  assert (get_char (_globchar2 (Obj.magic C_void) ) = '\n');
+  assert (get_char (_globcharA (Obj.magic C_void) ) = 'A');
+  assert (get_char (_globcharB (Obj.magic C_void) ) = 'B');
+  assert (get_char (_globcharC (Obj.magic C_void) ) = 'C');
+  assert (get_char (_globcharD (Obj.magic C_void) ) = 'D');
+  assert (get_char (_globcharE (Obj.magic C_void) ) = 'E');
+  assert (get_char (_CharTestClass_memberchar0 (Obj.magic C_void) ) = '\x00');
+  assert (get_char (_CharTestClass_memberchar1 (Obj.magic C_void) ) = '\x01');
+  assert (get_char (_CharTestClass_memberchar2 (Obj.magic C_void) ) = '\n');
+  assert (get_char (_CharTestClass_membercharA (Obj.magic C_void) ) = 'A');
+  assert (get_char (_CharTestClass_membercharB (Obj.magic C_void) ) = 'B');
+  assert (get_char (_CharTestClass_membercharC (Obj.magic C_void) ) = 'C');
+  assert (get_char (_CharTestClass_membercharD (Obj.magic C_void) ) = 'D');
+  assert (get_char (_CharTestClass_membercharE (Obj.magic C_void) ) = 'E');
 ;;

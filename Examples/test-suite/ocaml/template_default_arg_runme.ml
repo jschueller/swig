@@ -2,51 +2,51 @@ open Swig
 open Template_default_arg
 
 let _ =
-  let helloInt = new_Hello_int '() and enumArg = _hi '() in
-  assert (helloInt -> foo (enumArg) = C_void);
-  assert (helloInt -> foo () = C_void);
+  let helloInt = new_Hello_int (Obj.magic C_void) and enumArg = _hi (Obj.magic C_void) in
+  assert (( invoke ( helloInt ) ) "foo" (Obj.magic ( enumArg)) = C_void);
+  assert (( invoke ( helloInt ) ) "foo" (Obj.magic C_void) = C_void);
 
-  let x = new_X_int '() in
-  assert (x -> meth (20.0, 200) as int = 200);
-  assert (x -> meth (20) as int = 20);
-  assert (x -> meth () as int = 0);
+  let x = new_X_int (Obj.magic C_void) in
+  assert (get_int (( invoke ( x ) ) "meth" (Obj.magic ( C_list [ C_double 20.0 ; C_int 200 ])) ) = 200);
+  assert (get_int (( invoke ( x ) ) "meth" (Obj.magic ( C_int 20)) ) = 20);
+  assert (get_int (( invoke ( x ) ) "meth" (Obj.magic C_void) ) = 0);
 
-  let x = new_Y_unsigned '() in
+  let x = new_Y_unsigned (Obj.magic C_void) in
   let args = C_list [ C_double 20.0 ; C_uint 200l ] in
-  assert (x -> meth (args) as int = 200);
+  assert (get_int (( invoke ( x ) ) "meth" (Obj.magic ( args)) ) = 200);
   let args = C_uint 20l in
-  assert (x -> meth (args) as int = 20);
-  assert (x -> meth () as int = 0);
+  assert (get_int (( invoke ( x ) ) "meth" (Obj.magic ( args)) ) = 20);
+  assert (get_int (( invoke ( x ) ) "meth" (Obj.magic C_void) ) = 0);
 
-  let x = new_X_longlong '() in
-  assert (x -> meth (20.0) as int = 0);
-  let x = new_X_longlong '(20.0) in
-  assert (x -> meth (20.0) as int = 0);
+  let x = new_X_longlong (Obj.magic C_void) in
+  assert (get_int (( invoke ( x ) ) "meth" (Obj.magic ( C_double 20.0)) ) = 0);
+  let x = new_X_longlong (Obj.magic ( C_double 20.0)) in
+  assert (get_int (( invoke ( x ) ) "meth" (Obj.magic ( C_double 20.0)) ) = 0);
   let args = C_list [ C_double 20.0 ; C_int64 200L ] in
-  let x = new_X_longlong '(args) in
-  assert (x -> meth (20.0) as int = 0);
+  let x = new_X_longlong (Obj.magic ( args)) in
+  assert (get_int (( invoke ( x ) ) "meth" (Obj.magic ( C_double 20.0)) ) = 0);
 
-  let x = new_X_int '() in
-  assert (x -> meth (20.0) as int = 0);
-  let x = new_X_int '(20.0) in
-  assert (x -> meth (20.0) as int = 0);
-  let x = new_X_int '(20.0, 200) in
-  assert (x -> meth (20.0) as int = 0);
+  let x = new_X_int (Obj.magic C_void) in
+  assert (get_int (( invoke ( x ) ) "meth" (Obj.magic ( C_double 20.0)) ) = 0);
+  let x = new_X_int (Obj.magic ( C_double 20.0)) in
+  assert (get_int (( invoke ( x ) ) "meth" (Obj.magic ( C_double 20.0)) ) = 0);
+  let x = new_X_int (Obj.magic ( C_list [ C_double 20.0 ; C_int 200 ])) in
+  assert (get_int (( invoke ( x ) ) "meth" (Obj.magic ( C_double 20.0)) ) = 0);
 
-  let arg = new_Foo_int '() in
-  assert (_ott '(arg) as int = 30);
-  assert (_ott '() as int = 10);
-  assert (_ott '(1) as int = 10);
-  assert (_ott '(1, 1) as int = 10);
-  assert (_ott '("hi") as int = 20);
-  assert (_ott '("hi", 1) as int = 20);
-  assert (_ott '("hi", 1, 1) as int = 20);
+  let arg = new_Foo_int (Obj.magic C_void) in
+  assert (get_int (_ott (Obj.magic ( arg)) ) = 30);
+  assert (get_int (_ott (Obj.magic C_void) ) = 10);
+  assert (get_int (_ott (Obj.magic ( C_int 1)) ) = 10);
+  assert (get_int (_ott (Obj.magic ( C_list [ C_int 1 ; C_int 1 ])) ) = 10);
+  assert (get_int (_ott (Obj.magic ( C_string "hi")) ) = 20);
+  assert (get_int (_ott (Obj.magic ( C_list [ C_string "hi" ; C_int 1 ])) ) = 20);
+  assert (get_int (_ott (Obj.magic ( C_list [ C_string "hi" ; C_int 1 ; C_int 1 ])) ) = 20);
 
-  let arg = new_Hello_int '() in
-  assert (_ottstring '(arg, "hi") as int = 40);
-  assert (_ottstring '(arg) as int = 40);
-  assert (_ottint '(arg, 1) as int = 50);
-  assert (_ottint '(arg) as int = 50);
-  assert (_ott '(arg, 1.0) as int = 60);
-  assert (_ott '(arg) as int = 60);
+  let arg = new_Hello_int (Obj.magic C_void) in
+  assert (get_int (_ottstring (Obj.magic ( C_list [ arg ; C_string "hi" ])) ) = 40);
+  assert (get_int (_ottstring (Obj.magic ( arg)) ) = 40);
+  assert (get_int (_ottint (Obj.magic ( C_list [ arg ; C_int 1 ])) ) = 50);
+  assert (get_int (_ottint (Obj.magic ( arg)) ) = 50);
+  assert (get_int (_ott (Obj.magic ( C_list [ arg ; C_double 1.0 ])) ) = 60);
+  assert (get_int (_ott (Obj.magic ( arg)) ) = 60);
 ;;

@@ -1,6 +1,6 @@
 open Swig
 open Typemap_arrays
 
-let _ = assert (_sumA '(0) as int = 60)
-let _ = assert (_gridSize '(0) as int = 12)
-let _ = assert (_rowSize '(0) as int = 6)
+let _ = assert (get_int (_sumA (Obj.magic ( C_int 0)) ) = 60)
+let _ = assert (get_int (_gridSize (Obj.magic ( C_int 0)) ) = 12)
+let _ = assert (get_int (_rowSize (Obj.magic ( C_int 0)) ) = 6)

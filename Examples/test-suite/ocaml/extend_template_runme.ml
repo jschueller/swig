@@ -1,8 +1,8 @@
 open Swig
 open Extend_template
 
-let f = new_Foo_0 '()
+let f = new_Foo_0 (Obj.magic C_void)
 let _ =
-  assert((f -> "test1" (37) as int) = 37);
-  assert((f -> "test2" (42) as int) = 42);
+  assert((get_int (( invoke ( f ) ) "test1" (Obj.magic ( C_int 37)) )) = 37);
+  assert((get_int (( invoke ( f ) ) "test2" (Obj.magic ( C_int 42)) )) = 42);
 ;;

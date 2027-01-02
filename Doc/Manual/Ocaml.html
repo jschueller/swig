@@ -90,8 +90,8 @@ If you're not familiar with the Objective Caml language, you can visit
 
 
 <p>
-SWIG is known to be compatible with OCaml 4.13.1 and above - older versions
-are not regularly tested.  Given the choice,
+SWIG is known to be compatible with OCaml 4.13.1 and above, including
+OCaml 5.x - older versions are not regularly tested.  Given the choice,
 you should use the latest stable release.  The SWIG Ocaml module has
 been tested on Linux (x86, PPC, Sparc) and Cygwin on Windows.  The
 best way to determine whether your system will work is to compile the
@@ -171,7 +171,10 @@ in C++ mode, you must:</p>
 <p>
 The camlp4 module (swigp4.ml -&gt; swigp4.cmo) contains a simple rewriter which
 makes C++ code blend more seamlessly with objective caml code.  Its use is
-optional, but encouraged.  The source file is included in the Lib/ocaml
+optional and it is only available with OCaml 4.x, as camlp4 is no longer part
+of OCaml 5.x.  SWIG generated wrappers and the SWIG examples and test-suite do
+not require camlp4 and use the standard OCaml syntax shown in the right-hand
+column of the table below.  The source file is included in the Lib/ocaml
 directory of the SWIG source distribution.  You can checkout this file with
 <tt>"swig -ocaml -co swigp4.ml"</tt>.  You should compile the file with
 <tt>"ocamlc -I `camlp4 -where` -pp 'camlp4o pa_extend.cmo q_MLast.cmo' -c swigp4.ml"</tt>

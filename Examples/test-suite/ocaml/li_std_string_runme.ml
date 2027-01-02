@@ -2,52 +2,52 @@ open Swig
 open Li_std_string
 
 let _ =
-  assert (_test_value '("Fee") as string = "Fee");
-  try
-    ignore (_test_value '(None)); assert false
-  with Invalid_argument _ -> ()
+  assert (get_string (_test_value (Obj.magic ( C_string "Fee")) ) = "Fee");
+  (try
+    ignore (_test_value (Obj.magic ( None))); assert false
+  with Invalid_argument _ -> ());
 
-  assert (_test_const_reference '("Fee") as string = "Fee");
-  try
-    ignore (_test_const_reference '(None)); assert false
-  with Invalid_argument _ -> ()
+  assert (get_string (_test_const_reference (Obj.magic ( C_string "Fee")) ) = "Fee");
+  (try
+    ignore (_test_const_reference (Obj.magic ( None))); assert false
+  with Invalid_argument _ -> ());
 
-  let stringPtr = _test_pointer_out '() in
-  ignore (_test_pointer '(stringPtr));
-  let stringPtr = _test_const_pointer_out '() in
-  ignore (_test_const_pointer '(stringPtr));
-  let stringPtr = _test_reference_out '() in
-  ignore (_test_reference '(stringPtr));
+  let stringPtr = _test_pointer_out (Obj.magic C_void) in
+  ignore (_test_pointer (Obj.magic ( stringPtr)));
+  let stringPtr = _test_const_pointer_out (Obj.magic C_void) in
+  ignore (_test_const_pointer (Obj.magic ( stringPtr)));
+  let stringPtr = _test_reference_out (Obj.magic C_void) in
+  ignore (_test_reference (Obj.magic ( stringPtr)));
 
-  try
-    ignore (_test_throw '()); assert false
-  with Failure s -> assert (s = "test_throw message")
-  try
-    ignore (_test_const_reference_throw '()); assert false
-  with Failure s -> assert (s = "test_const_reference_throw message")
-  assert (_GlobalString2 '() as string = "global string 2");
+  (try
+    ignore (_test_throw (Obj.magic C_void)); assert false
+  with Failure s -> assert (s = "test_throw message"));
+  (try
+    ignore (_test_const_reference_throw (Obj.magic C_void)); assert false
+  with Failure s -> assert (s = "test_const_reference_throw message"));
+  assert (get_string (_GlobalString2 (Obj.magic C_void) ) = "global string 2");
   let s = C_string "initial string" in
-  ignore (_GlobalString2 '(s));
-  assert (_GlobalString2 '() = s);
-  assert (_ConstGlobalString '() as string = "const global string");
+  ignore (_GlobalString2 (Obj.magic ( s)));
+  assert (_GlobalString2 (Obj.magic C_void) = s);
+  assert (get_string (_ConstGlobalString (Obj.magic C_void) ) = "const global string");
 
-  let myStructure = new_Structure '() in
-  assert (myStructure -> "[MemberString2]" () as string = "member string 2");
-  assert (myStructure -> "[MemberString2]" (s) = C_void);
-  assert (myStructure -> "[MemberString2]" () = s);
-  assert (myStructure -> "[ConstMemberString]" () as string = "const member string");
+  let myStructure = new_Structure (Obj.magic C_void) in
+  assert (get_string (( invoke ( myStructure ) ) "[MemberString2]" (Obj.magic C_void) ) = "member string 2");
+  assert (( invoke ( myStructure ) ) "[MemberString2]" (Obj.magic ( s)) = C_void);
+  assert (( invoke ( myStructure ) ) "[MemberString2]" (Obj.magic C_void) = s);
+  assert (get_string (( invoke ( myStructure ) ) "[ConstMemberString]" (Obj.magic C_void) ) = "const member string");
 
-  assert (_Structure_StaticMemberString2 '() as string = "static member string 2");
-  ignore (_Structure_StaticMemberString2 '(s));
-  assert (_Structure_StaticMemberString2 '() = s);
-  assert (_Structure_ConstStaticMemberString '() as string = "const static member string")
+  assert (get_string (_Structure_StaticMemberString2 (Obj.magic C_void) ) = "static member string 2");
+  ignore (_Structure_StaticMemberString2 (Obj.magic ( s)));
+  assert (_Structure_StaticMemberString2 (Obj.magic C_void) = s);
+  assert (get_string (_Structure_ConstStaticMemberString (Obj.magic C_void) ) = "const static member string");
 
-  assert (_stdstring_empty '() as string = "")
-  assert (_c_empty '() as string = "")
+  assert (get_string (_stdstring_empty (Obj.magic C_void) ) = "");
+  assert (get_string (_c_empty (Obj.magic C_void) ) = "");
   (* FIXME: Can't work out what C++ NULL maps to here...
   assert (_c_null '() = None)
   assert (_get_null (_c_null '()) = None)
   *)
-  assert (_get_null (_c_empty '()) as string = "non-null")
-  assert (_get_null (_stdstring_empty '()) as string = "non-null")
+  assert (get_string (_get_null (_c_empty (Obj.magic C_void)) ) = "non-null");
+  assert (get_string (_get_null (_stdstring_empty (Obj.magic C_void)) ) = "non-null")
 ;;
